@@ -1,0 +1,12 @@
+/* App-level styles are primarily handled via Tailwind utility classes. */
+
+.bg-noise-soft {
+  background-image:
+    radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.12) 0, transparent 55%),
+    radial-gradient(circle at 100% 0, rgba(56, 189, 248, 0.12) 0, transparent 55%),
+    radial-gradient(circle at 0 100%, rgba(129, 140, 248, 0.12) 0, transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
