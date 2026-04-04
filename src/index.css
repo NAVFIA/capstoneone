@@ -1,10 +1,26 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-lavender-50: #faf8ff;
+  --color-lavender-100: #f3f0ff;
+  --color-lavender-200: #e9e3ff;
+  --color-lavender-300: #d8ccff;
+  --color-lavender-400: #c4a9ff;
+  --color-lavender-500: #a78bfa;
+  --color-lavender-600: #9061f9;
+  --color-lavender-700: #7c3aed;
+  --color-lavender-800: #6b21e8;
+  --color-lavender-900: #5b21b6;
+  --color-lavender-950: #3b0764;
+  
+  --shadow-lavender-sm: 0 2px 8px rgb(167 139 250 / 0.15);
+  --shadow-lavender-md: 0 4px 16px rgb(167 139 250 / 0.2);
+  --shadow-lavender-lg: 0 8px 32px rgb(167 139 250 / 0.25);
+  --shadow-lavender-xl: 0 12px 48px rgb(167 139 250 / 0.3);
+}
 
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text',
-    'Inter', sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -13,7 +29,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #f5f3ff; /* light lavender fallback */
+  background: linear-gradient(135deg, #faf8ff 0%, #f3f0ff 50%, #e9e3ff 100%);
 }
 
 #root {
@@ -21,14 +37,31 @@ body {
 }
 
 @keyframes pulse-slow {
-  0%,
-  100% {
+  0%, 100% {
     transform: scale(1);
-    opacity: 0.35;
+    opacity: 0.4;
   }
   50% {
-    transform: scale(1.12);
-    opacity: 0.7;
+    transform: scale(1.15);
+    opacity: 0.75;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
   }
 }
 
@@ -36,14 +69,31 @@ body {
   animation: pulse-slow 14s ease-in-out infinite;
 }
 
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 3s linear infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  background-size: 1000px 100%;
+}
+
 .bg-noise-soft {
   background-image:
-    radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.55) 0, transparent 58%),
-    radial-gradient(circle at 100% 0, rgba(217, 70, 239, 0.18) 0, transparent 60%),
-    radial-gradient(circle at 0 100%, rgba(99, 102, 241, 0.18) 0, transparent 60%);
+    radial-gradient(circle at 20% 20%, rgba(167, 139, 250, 0.15) 0, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(196, 169, 255, 0.12) 0, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(216, 204, 255, 0.18) 0, transparent 50%);
   mix-blend-mode: overlay;
-  opacity: 0.35;
+  opacity: 0.6;
   pointer-events: none;
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(167, 139, 250, 0.2);
 }
 
 

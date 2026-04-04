@@ -3,12 +3,12 @@ import { useFrame } from '@react-three/fiber'
 import { Color } from 'three'
 
 const moodToColor = {
-  relaxed: '#22d3ee', // cyan-400
-  adventure: '#fb923c', // orange-400
-  cultural: '#a855f7', // violet-500
-  foodie: '#a3e635', // lime-400
-  nature: '#22c55e', // green-500
-  default: '#38bdf8', // sky-400
+  relaxed: '#a78bfa', // lavender-500
+  adventure: '#c4a9ff', // lavender-400
+  cultural: '#7c3aed', // lavender-700
+  foodie: '#d8ccff', // lavender-300
+  nature: '#9061f9', // lavender-600
+  default: '#a78bfa', // lavender-500
 }
 
 export function MoodOrb({ mood, pulseId }) {

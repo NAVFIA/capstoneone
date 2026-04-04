@@ -1,9 +1,3 @@
-/** @type {import('tailwindcss').Config} */
-export default {
-  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
-  theme: {
-    extend: {},
-  },
-  plugins: [],
-}
-
+// Tailwind v4 uses CSS-based configuration via @theme in index.css
+// This file can be removed or kept empty for compatibility
+export default {}
